@@ -30,6 +30,7 @@ Never put a password, access token, API key, or `.env` value in this project. Gi
 | --- | --- |
 | `index.html` | The page structure and learner content. |
 | `styles.css` | The visual design and responsive rules. |
+| `MASTERY.md` | The exact PASS contract and automatic-grade instructions. |
 | `test/mastery.test.mjs` | The public rules used for the automatic grade. |
 | `.github/workflows/mastery.yml` | Runs the grade after an attempt branch is pushed. |
 | `SUBMISSION.md` | A template for recording your final evidence. |
@@ -226,4 +227,3 @@ git push
 ```
 
 The evidence should point to the earlier passing **code commit**. Never paste a secret or authentication value into the submission.
-
