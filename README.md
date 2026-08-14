@@ -44,7 +44,7 @@ When this project is hosted as a GitHub template, choose **Use this template →
 ```sh
 git clone https://github.com/YOUR-USERNAME/YOUR-LAB-ZERO-REPOSITORY.git
 cd YOUR-LAB-ZERO-REPOSITORY
-git switch -c attempt/first-lab
+git switch -c attempt/lab-zero
 ```
 
 `git switch -c` creates a new branch and moves you onto it. The `attempt/` prefix matters because the grading workflow listens for attempt branches and does not run on a direct push to `main`.
@@ -58,7 +58,7 @@ git branch --show-current
 Expected output:
 
 ```text
-attempt/first-lab
+attempt/lab-zero
 ```
 
 ## 2. Run the starter grade
@@ -179,7 +179,7 @@ git diff -- index.html styles.css
 git add index.html styles.css
 git diff --staged
 git commit -m "Complete Lab Zero learning card"
-git push -u origin attempt/first-lab
+git push -u origin attempt/lab-zero
 ```
 
 Why this sequence matters:
@@ -200,7 +200,7 @@ On GitHub:
 1. open your repository;
 2. select **Actions**;
 3. open **Automated project grade**;
-4. open the latest run for `attempt/first-lab`; and
+4. open the latest run for `attempt/lab-zero`; and
 5. read the job summary.
 
 A complete submission shows **PASS — NAILED IT**, the tested commit SHA, and a successful result. A failed check shows **REVISE — KEEP BUILDING**. Open the failed step, make the smallest correction locally, commit, and push again.
@@ -212,7 +212,7 @@ GitHub Actions checks the published requirements for one commit. It does not pro
 After your code commit receives PASS, complete `SUBMISSION.md` with:
 
 - your repository URL;
-- the `attempt/first-lab` branch;
+- the `attempt/lab-zero` branch;
 - the full SHA of the passing code commit;
 - the URL of its GitHub Actions run; and
 - a short explanation of what you learned.

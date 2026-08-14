@@ -6,7 +6,7 @@ Complete this after the code commit receives **PASS — NAILED IT** in GitHub Ac
 
 - Learner name: Replace after completing the lab
 - Repository URL: `https://github.com/YOUR-USERNAME/YOUR-REPOSITORY`
-- Attempt branch: `attempt/first-lab`
+- Attempt branch: `attempt/lab-zero`
 
 ## Passing evidence
 
@@ -30,4 +30,3 @@ Complete this after the code commit receives **PASS — NAILED IT** in GitHub Ac
 - [ ] The commit SHA and Actions URL above point to the same passing code revision.
 
 > A pasted result is evidence for review, not a new grade. The authoritative automatic result remains the GitHub Actions run for the named commit.
-
