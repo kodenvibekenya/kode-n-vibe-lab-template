@@ -1,0 +1,14 @@
+{
+  "name": "kode-n-vibe-lab-zero",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/mastery.test.mjs",
+    "grade": "npm test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
+

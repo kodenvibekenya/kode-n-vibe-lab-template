@@ -1,0 +1,64 @@
+name: Automated project grade
+
+on:
+  push:
+    branches:
+      - "attempt/**"
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: mastery-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  grade:
+    name: Automated project grade
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out learner revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Use Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+      - name: Run required checks
+        id: project_checks
+        run: npm test
+      - name: Publish grade summary
+        if: ${{ always() }}
+        shell: bash
+        env:
+          CHECK_OUTCOME: ${{ steps.project_checks.outcome }}
+        run: |
+          case "$CHECK_OUTCOME" in
+            success)
+              heading='✅ PASS — NAILED IT'
+              message='Every required Lab Zero check passed for this commit.'
+              ;;
+            failure)
+              heading='❌ REVISE — KEEP BUILDING'
+              message='Open the failed check output, make the smallest correction, and push again.'
+              ;;
+            *)
+              heading='⚠️ GRADE DID NOT COMPLETE'
+              message='Inspect the setup logs, then push a new attempt-branch commit.'
+              ;;
+          esac
+          {
+            printf '## %s\n\n' "$heading"
+            printf '**Lab Zero — first graded change**\n\n'
+            printf -- '- Result: `%s`\n' "$CHECK_OUTCOME"
+            printf -- '- Branch: `%s`\n' "$GITHUB_REF_NAME"
+            printf -- '- Commit: `%s`\n\n' "$GITHUB_SHA"
+            printf '%s\n\n' "$message"
+            printf 'This grade checks the published requirements for one commit; it does not prove authorship or complete mastery.\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+
